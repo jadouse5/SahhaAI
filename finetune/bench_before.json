@@ -1,0 +1,92 @@
+{
+  "report": {
+    "model": "HuggingFaceTB/SmolVLM-256M-Instruct",
+    "variant": "base",
+    "adapter": null,
+    "n": 60,
+    "load_seconds": 1.9,
+    "tokens_per_sec": 28.9,
+    "avg_latency_sec": 0.38,
+    "closed_accuracy": 0.61,
+    "open_token_f1": 0.208,
+    "closed_n": 41,
+    "open_n": 19
+  },
+  "samples": [
+    {
+      "q": "is there evidence of an aortic aneurysm?",
+      "gold": "yes",
+      "pred": "Yes, there is an aortic aneurysm visible in the image."
+    },
+    {
+      "q": "is there airspace consolidation on the left side?",
+      "gold": "yes",
+      "pred": "Yes, there is airspace consolidation on the left side."
+    },
+    {
+      "q": "is there any intraparenchymal abnormalities in the lung fields?",
+      "gold": "no",
+      "pred": "Yes, there is an intraparenchymal abnormality in the lung fields."
+    },
+    {
+      "q": "which side of the heart border is obscured?",
+      "gold": "right",
+      "pred": "Right side."
+    },
+    {
+      "q": "where are the kidney?",
+      "gold": "not seen here",
+      "pred": "The kidney is located in the upper right quadrant of the abdomen."
+    },
+    {
+      "q": "are the kidneys present in this image?",
+      "gold": "no",
+      "pred": "Yes."
+    },
+    {
+      "q": "is the colon more prominent on the patient's right or left side?",
+      "gold": "left",
+      "pred": "Left side."
+    },
+    {
+      "q": "where is the colon most prominent from this view?",
+      "gold": "left",
+      "pred": "From the left."
+    },
+    {
+      "q": "is the heart size in this image smaller or larger than if the image was taken ap?",
+      "gold": "smaller",
+      "pred": "If the image was taken in the past, the heart size would be smaller than if it was taken in the present."
+    },
+    {
+      "q": "is the liver visible in the image?",
+      "gold": "no",
+      "pred": "No, the liver is not visible in the image. The image only shows the intestines and the surrounding structures."
+    },
+    {
+      "q": "is this an axial image?",
+      "gold": "yes",
+      "pred": "Yes."
+    },
+    {
+      "q": "what structures are visible in this image?",
+      "gold": "skull \tcartilage and medulla",
+      "pred": "The image is a medical imaging scan, specifically a Mri (Magnetic Resonance Imaging) scan. This type of imaging is commonly used in medical diagnostics to visualize internal structures of the body, such as the brain, spinal cord, and blood"
+    },
+    {
+      "q": "what is this lucency amid densities in the right lung?",
+      "gold": "the right bronchus",
+      "pred": "There are no dense or sparse densities in the right lung."
+    },
+    {
+      "q": "is there evidence of any abnormalities of the lung parenchyma?",
+      "gold": "no",
+      "pred": "Yes, there is evidence of some abnormal lung parenchyma."
+    },
+    {
+      "q": "are the temporal bones fractured?",
+      "gold": "no",
+      "pred": "No."
+    }
+  ]
+}

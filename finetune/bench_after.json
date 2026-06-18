@@ -1,0 +1,92 @@
+{
+  "report": {
+    "model": "HuggingFaceTB/SmolVLM-256M-Instruct",
+    "variant": "fine-tuned",
+    "adapter": "./doctoria-rally-ai-lora",
+    "n": 60,
+    "load_seconds": 2.5,
+    "tokens_per_sec": 19.0,
+    "avg_latency_sec": 0.12,
+    "closed_accuracy": 0.439,
+    "open_token_f1": 0.228,
+    "closed_n": 41,
+    "open_n": 19
+  },
+  "samples": [
+    {
+      "q": "is there evidence of an aortic aneurysm?",
+      "gold": "yes",
+      "pred": "no"
+    },
+    {
+      "q": "is there airspace consolidation on the left side?",
+      "gold": "yes",
+      "pred": "no"
+    },
+    {
+      "q": "is there any intraparenchymal abnormalities in the lung fields?",
+      "gold": "no",
+      "pred": "no"
+    },
+    {
+      "q": "which side of the heart border is obscured?",
+      "gold": "right",
+      "pred": "right side"
+    },
+    {
+      "q": "where are the kidney?",
+      "gold": "not seen here",
+      "pred": "left"
+    },
+    {
+      "q": "are the kidneys present in this image?",
+      "gold": "no",
+      "pred": "yes"
+    },
+    {
+      "q": "is the colon more prominent on the patient's right or left side?",
+      "gold": "left",
+      "pred": "left side"
+    },
+    {
+      "q": "where is the colon most prominent from this view?",
+      "gold": "left",
+      "pred": "large bowel"
+    },
+    {
+      "q": "is the heart size in this image smaller or larger than if the image was taken ap?",
+      "gold": "smaller",
+      "pred": "smaller"
+    },
+    {
+      "q": "is the liver visible in the image?",
+      "gold": "no",
+      "pred": "no"
+    },
+    {
+      "q": "is this an axial image?",
+      "gold": "yes",
+      "pred": "no"
+    },
+    {
+      "q": "what structures are visible in this image?",
+      "gold": "skull \tcartilage and medulla",
+      "pred": "mca"
+    },
+    {
+      "q": "what is this lucency amid densities in the right lung?",
+      "gold": "the right bronchus",
+      "pred": "mediastinal recess"
+    },
+    {
+      "q": "is there evidence of any abnormalities of the lung parenchyma?",
+      "gold": "no",
+      "pred": "yes"
+    },
+    {
+      "q": "are the temporal bones fractured?",
+      "gold": "no",
+      "pred": "no"
+    }
+  ]
+}

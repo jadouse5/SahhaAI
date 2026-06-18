@@ -1,0 +1,12 @@
+# SahhaAI — VLM LoRA fine-tuning (GPU / Colab path)
+transformers>=4.46
+trl>=0.12
+peft>=0.13
+datasets>=3.0
+accelerate>=1.0
+pillow>=10.0
+# export to ONNX for the browser
+optimum[onnxruntime]>=1.23
+onnx>=1.16
+# QLoRA 4-bit (NVIDIA only — skip on Mac)
+# bitsandbytes>=0.44

@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+.DS_Store
+mlx/.venv/
+*.pth
+*.safetensors
+public/qr.png
+deck/qr.png
+.vercel
+*.log
+# training artifacts (big — live on HuggingFace, not git)
+finetune/doctoria-rally-ai-lora/
+finetune/*-merged/
+finetune/smoke-adapter.safetensors
+finetune/__pycache__/
