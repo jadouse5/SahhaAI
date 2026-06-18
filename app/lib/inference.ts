@@ -86,9 +86,18 @@ export async function assessWound(image: HTMLImageElement | HTMLCanvasElement, q
   const { processor, model } = await loadVLM();
   const { RawImage } = await tjs();
   const img = await RawImage.fromCanvas(toCanvas(image));
+  // SmolVLM's chat template requires every message's `content` to be a LIST of
+  // typed parts and has no system role — a string `content` throws
+  // "Expected iterable ... got StringValue". So fold the instructions into the
+  // single user turn's text part.
   const messages = [
-    { role: "system", content: SYSTEM },
-    { role: "user", content: [{ type: "image" }, { type: "text", text: question || "Assess this wound." }] },
+    {
+      role: "user",
+      content: [
+        { type: "image" },
+        { type: "text", text: `${SYSTEM}\n\n${question || "Assess this wound."}` },
+      ],
+    },
   ];
   const text = processor.apply_chat_template(messages, { add_generation_prompt: true });
   const inputs = await processor(text, [img], { do_image_splitting: false });
