@@ -6,14 +6,18 @@
 // All inference is local to the device. Nothing is uploaded. This file is
 // imported only on the client (the page marks "use client").
 
-import {
-  AutoProcessor,
-  AutoModelForVision2Seq,
-  SamModel,
-  AutoProcessor as SamProcessor, // alias for clarity
-  RawImage,
-  type ProgressInfo,
-} from "@huggingface/transformers";
+// Load transformers.js from a CDN at RUNTIME (browser only) instead of bundling
+// it. Bundling it breaks `next build` (onnxruntime-web uses import.meta). The
+// `webpackIgnore` hint keeps webpack from touching this import. The CDN script
+// + model weights are cached by the service worker → still works offline after
+// the first load.
+const TJS_URL = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
+let _tjs: any = null;
+async function tjs(): Promise<any> {
+  if (_tjs) return _tjs;
+  _tjs = await import(/* webpackIgnore: true */ /* @vite-ignore */ TJS_URL);
+  return _tjs;
+}
 
 export type Progress = (p: {
   file: string;
@@ -37,7 +41,7 @@ export function webgpuAvailable(): boolean {
 }
 
 function fwd(cb?: Progress) {
-  return (info: ProgressInfo) => {
+  return (info: any) => {
     const i = info as any;
     if (cb && i.file) {
       cb({
@@ -53,6 +57,7 @@ function fwd(cb?: Progress) {
 
 export async function loadVLM(cb?: Progress) {
   if (vlm) return vlm;
+  const { AutoProcessor, AutoModelForVision2Seq } = await tjs();
   const device = webgpuAvailable() ? "webgpu" : "wasm";
   const processor = await AutoProcessor.from_pretrained(VLM_ID, { progress_callback: fwd(cb) });
   // Mixed precision per the official SmolVLM WebGPU demo: keep the vision
@@ -79,6 +84,7 @@ You are decision support, not a doctor. Keep it under 90 words.`;
 
 export async function assessWound(image: HTMLImageElement | HTMLCanvasElement, question: string): Promise<string> {
   const { processor, model } = await loadVLM();
+  const { RawImage } = await tjs();
   const img = await RawImage.fromCanvas(toCanvas(image));
   const messages = [
     { role: "system", content: SYSTEM },
@@ -97,9 +103,10 @@ export async function assessWound(image: HTMLImageElement | HTMLCanvasElement, q
 // ---- Segmentation ----
 export async function loadSAM(cb?: Progress) {
   if (sam) return sam;
+  const { SamModel, AutoProcessor } = await tjs();
   const device = webgpuAvailable() ? "webgpu" : "wasm";
   const model = await SamModel.from_pretrained(SAM_ID, { dtype: "fp16", device, progress_callback: fwd(cb) });
-  const processor = await SamProcessor.from_pretrained(SAM_ID, { progress_callback: fwd(cb) });
+  const processor = await AutoProcessor.from_pretrained(SAM_ID, { progress_callback: fwd(cb) });
   sam = { processor, model };
   return sam;
 }
@@ -111,6 +118,7 @@ export async function segmentWound(
   point?: [number, number]
 ): Promise<{ mask: Uint8Array; width: number; height: number; score: number }> {
   const { processor, model } = await loadSAM();
+  const { RawImage } = await tjs();
   const canvas = toCanvas(image);
   const img = await RawImage.fromCanvas(canvas);
   const pt = point ?? [canvas.width / 2, canvas.height / 2];
